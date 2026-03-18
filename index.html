@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ranglar</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    <div id="container">
+
+    </div>
+
+
+    <script>
+        let container=document.getElementById('container')
+        let ranglar = ["red", "red","brown", "brown","black", "black","blue", "blue","yellow", "yellow","green", "green","white", "white", "orange", "orange"];
+
+        ranglar.sort(()=>Math.random()-0.5)
+
+        let k=0
+        let box1=null
+        let box2=null
+
+        for(let i=0; i<ranglar.length; i++){
+            let box=document.createElement('div')
+            box.classList='box'
+            box.style.backgroundColor='white'
+            box.id=`${i}-box`
+
+            box.addEventListener('click',()=>{
+                k++
+                if(k==1){
+                    box1=box
+                }
+                if(k==2){
+                    box2=box
+                    console.log(box1,box2)
+                    console.log(box1.style.backgroundColor,box2.style.backgroundColor)
+                }
+                box.style.backgroundColor=ranglar[i]
+            })
+            container.appendChild(box);
+
+
+        }
+    </script>
+</body>
+</html>
